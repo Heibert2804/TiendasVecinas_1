@@ -53,5 +53,14 @@ public class Metodos {
         return m;
     }
 
+    public ObjTienda[][] MostrarProductos(ObjTienda[][] Mp){
+        for (int i = 0; i < Mp.length; i++) {
+            boolean encontrado = false;
+            for (int j = 0; j < Mp.length; j++) {
+
+            }
+        }
+        return Mp;
+    }
 }
 

@@ -23,6 +23,9 @@ public class LlenadoMatriz {
         Mr = M.FucionarMatrices(Tienda1, Tienda2, Mr);
         M.MostrarMatriz(Mr);
 
+        ObjTienda[][] Mp = new ObjTienda[n][n];
+        Mp = M.MostrarProductos(Mp);
+
     }
 
 }
