@@ -1,31 +1,35 @@
-import java.util.Random;
 import java.util.Scanner;
 
 public class LlenadoMatriz {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
-        int n = 0;
+
         System.out.println("Ingrese la dimension del Almacen");
-        n = sc.nextInt();
-        int[][] m = new int[n][n];
+        int n = sc.nextInt();
+
         Metodos M = new Metodos();
 
-        System.out.println("Llene la informacion de la Tienda 1 \n Ingrese los valores de descripcion, Stok y precio");
         ObjTienda[][] Tienda1 = new ObjTienda[n][n];
         ObjTienda[][] Tienda2 = new ObjTienda[n][n];
+
+        System.out.println("Llene la informacion de la Tienda 1");
         Tienda1 = M.LLenarMatriz(Tienda1, sc);
         M.MostrarMatriz(Tienda1);
 
-        System.out.println("Llene la informacion de la Tienda 2\n Ingrese los valores de descripcion, Stok y precio");
+        System.out.println("Llene la informacion de la Tienda 2");
         Tienda2 = M.LLenarMatriz(Tienda2, sc);
         M.MostrarMatriz(Tienda2);
-        ObjTienda[][] Mr = new ObjTienda[n * n][n];
-        Mr = M.FucionarMatrices(Tienda1, Tienda2, Mr);
+
+        //MATRIZ FUSIONADA
+        ObjTienda[][] Mr = M.FusionarMatrices(Tienda1, Tienda2);
+
+        System.out.println("MATRIZ FUSIONADA:");
         M.MostrarMatriz(Mr);
 
-        ObjTienda[][] Mp = new ObjTienda[n][n];
-        Mp = M.MostrarProductos(Mp);
-
+        //PRODUCTOS DIFERENTES
+        System.out.println("PRODUCTOS DIFERENTES:");
+        M.ProductosDiferentes(Tienda1, Tienda2);
     }
-
 }

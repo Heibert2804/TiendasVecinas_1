@@ -20,47 +20,135 @@ public class Metodos {
     }
 
     public void MostrarMatriz(ObjTienda[][] m) {
-        for (int i = 0; i < m.length; i++) {
-            for (int j = 0; j < m.length; j++) {
-                System.out.println("'----------------------------------------- '\n");
-                System.out.println("Nombre: " + m[i][j].getDescripcion());
-                System.out.println("Stok: " + m[i][j].getCantidad());
-                System.out.println("Precio: " + m[i][j].getPrecio());
-            }
 
-        }
-    }
-
-    public ObjTienda[][] FucionarMatrices(ObjTienda[][] m, ObjTienda[][] m2, ObjTienda[][] mr) {
         for (int i = 0; i < m.length; i++) {
-            for (int j = 0; j < m.length; j++) {
-                for (int i1 = 0; i1 < m.length; i1++) {
-                    for (int j1 = 0; j1 < m.length; j1++) {
-                        if (m[i][j].getDescripcion().equalsIgnoreCase(m2[i1][j1].getDescripcion())) {
-                            m[i][j].setCantidad(m[i][j].getCantidad() + m2[i1][j1].getCantidad());
-                        }
-                    }
+            for (int j = 0; j < m[i].length; j++) {
+
+                if (m[i][j] != null) {
+
+                    System.out.println("'----------------------------------------- '\n");
+                    System.out.println("Nombre: " + m[i][j].getDescripcion());
+                    System.out.println("Stok: " + m[i][j].getCantidad());
+                    System.out.println("Precio: " + m[i][j].getPrecio());
                 }
             }
         }
-        for (int i = 0; i < m.length; i++) {
-            for (int j = 0; j < m.length; j++) {
-                m[i][j].setCantidad(m[i][j].getCantidad());
-                m[i][j].setDescripcion(m[i][j].getDescripcion());
-                m[i][j].setPrecio(m[i][j].getPrecio());
-            }
-        }
-        return m;
     }
 
-    public ObjTienda[][] MostrarProductos(ObjTienda[][] Mp){
-        for (int i = 0; i < Mp.length; i++) {
-            boolean encontrado = false;
-            for (int j = 0; j < Mp.length; j++) {
+    public ObjTienda[][] FusionarMatrices(ObjTienda[][] m1, ObjTienda[][] m2) {
 
+        int n = m1.length;
+        ObjTienda[][] mr = new ObjTienda[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+
+                ObjTienda p1 = m1[i][j];
+                boolean encontrado = false;
+
+                for (int x = 0; x < n; x++) {
+                    for (int y = 0; y < n; y++) {
+
+                        ObjTienda p2 = m2[x][y];
+
+                        if (p1.getDescripcion()
+                            .equalsIgnoreCase(p2.getDescripcion())) {
+
+                            ObjTienda nuevo = new ObjTienda();
+                            nuevo.setDescripcion(p1.getDescripcion());
+                            nuevo.setCantidad(
+                                    p1.getCantidad() + p2.getCantidad());
+                            nuevo.setPrecio(p1.getPrecio());
+
+                            mr[i][j] = nuevo;
+                            encontrado = true;
+                            break;
+                        }
+                    }
+                    if (encontrado) break;
+                }
+
+                //SI NO SE ENCUENTRA, COPIAMOS EL ORIGINAL
+                if (!encontrado) {
+
+                    ObjTienda copia = new ObjTienda();
+                    copia.setDescripcion(p1.getDescripcion());
+                    copia.setCantidad(p1.getCantidad());
+                    copia.setPrecio(p1.getPrecio());
+
+                    mr[i][j] = copia;
+                }
             }
         }
-        return Mp;
+
+        return mr;
+    }
+
+    public void ProductosDiferentes(ObjTienda[][] m1, ObjTienda[][] m2) {
+
+        int n = m1.length;
+
+        System.out.println("----- DIFERENTES DE TIENDA 1 -----");
+
+        //Buscar los que están en m1 pero NO en m2
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+
+                ObjTienda p1 = m1[i][j];
+                boolean encontrado = false;
+
+                for (int x = 0; x < n; x++) {
+                    for (int y = 0; y < n; y++) {
+
+                        if (p1.getDescripcion()
+                            .equalsIgnoreCase(
+                                m2[x][y].getDescripcion())) {
+                            encontrado = true;
+                            break;
+                        }
+                    }
+                    if (encontrado) break;
+                }
+
+                if (!encontrado) {
+                    System.out.println("Nombre: " + p1.getDescripcion());
+                    System.out.println("Stock: " + p1.getCantidad());
+                    System.out.println("Precio: " + p1.getPrecio());
+                    System.out.println("-----------------------------");
+                }
+            }
+        }
+
+        System.out.println("----- DIFERENTES DE TIENDA 2 -----");
+
+        //Buscar los que están en m2 pero NO en m1
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+
+                ObjTienda p2 = m2[i][j];
+                boolean encontrado = false;
+
+                for (int x = 0; x < n; x++) {
+                    for (int y = 0; y < n; y++) {
+
+                        if (p2.getDescripcion()
+                            .equalsIgnoreCase(
+                                m1[x][y].getDescripcion())) {
+                            encontrado = true;
+                            break;
+                        }
+                    }
+                    if (encontrado) break;
+                }
+
+                if (!encontrado) {
+                    System.out.println("Nombre: " + p2.getDescripcion());
+                    System.out.println("Stock: " + p2.getCantidad());
+                    System.out.println("Precio: " + p2.getPrecio());
+                    System.out.println("-----------------------------");
+                }
+            }
+        }
     }
 }
 
