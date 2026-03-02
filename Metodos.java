@@ -6,13 +6,14 @@ public class Metodos {
         for (int i = 0; i < m.length; i++) {
             for (int j = 0; j < m.length; j++) {
                 ObjTienda o = new ObjTienda();
-                System.out.println("'---------------------------------------------------------- '\n");
+                System.out.println("---------------------------------------------------------- ");
                 System.out.println("Nombre: ");
                 o.setDescripcion(sc.next());
                 System.out.println("Stok: ");
                 o.setCantidad(sc.nextInt());
                 System.out.println("Precio: ");
                 o.setPrecio(sc.nextDouble());
+                System.out.println("'----------------------------------------- '\n");
                 m[i][j] = o;
             }
         }
@@ -26,10 +27,11 @@ public class Metodos {
 
                 if (m[i][j] != null) {
 
-                    System.out.println("'----------------------------------------- '\n");
+                    System.out.println("----------------------------------------- ");
                     System.out.println("Nombre: " + m[i][j].getDescripcion());
                     System.out.println("Stok: " + m[i][j].getCantidad());
                     System.out.println("Precio: " + m[i][j].getPrecio());
+                    System.out.println("'----------------------------------------- '\n");
                 }
             }
         }
